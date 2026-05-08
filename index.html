@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forensic Biotechnology: The Gabby Petito Case</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0f14;
+  --bg-card: #141821;
+  --bg-card-alt: #1a1f2b;
+  --accent: #c9a84c;
+  --accent-dim: rgba(201,168,76,0.15);
+  --accent-glow: rgba(201,168,76,0.35);
+  --text: #e0ddd5;
+  --text-muted: #8a8780;
+  --red: #b84040;
+  --red-dim: rgba(184,64,64,0.12);
+  --blue: #4a7fb5;
+  --blue-dim: rgba(74,127,181,0.12);
+  --border: rgba(201,168,76,0.18);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* === NAV === */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(12,15,20,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+nav .nav-inner {
+  max-width: 1200px; margin: auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+nav .logo {
+  font-family: var(--font-display);
+  font-weight: 900; font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+nav .logo span { color: var(--text-muted); font-weight: 400; font-size: 0.85rem; }
+nav ul { list-style: none; display: flex; gap: 0.25rem; }
+nav ul li a {
+  text-decoration: none; color: var(--text-muted);
+  font-size: 0.82rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  padding: 0.5rem 0.9rem; border-radius: 4px;
+  transition: all 0.25s;
+}
+nav ul li a:hover, nav ul li a.active {
+  color: var(--accent); background: var(--accent-dim);
+}
+.hamburger { display:none; cursor:pointer; flex-direction:column; gap:5px; }
+.hamburger span { display:block; width:24px; height:2px; background:var(--text); transition:0.3s; }
+
+/* === HERO === */
+.hero {
+  min-height: 100vh; display:flex; align-items:center; justify-content:center;
+  position: relative; overflow: hidden;
+  padding: 6rem 2rem 4rem;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 50% at 80% 20%, rgba(74,127,181,0.05) 0%, transparent 60%);
+}
+.hero-content { position:relative; text-align:center; max-width:850px; }
+.hero-label {
+  font-family: var(--font-mono); font-size: 0.75rem;
+  color: var(--accent); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+  opacity:0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(2.4rem,5.5vw,4.2rem);
+  font-weight: 900; line-height: 1.15; margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  opacity:0; animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero p {
+  font-size: 1.15rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;
+  opacity:0; animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-meta {
+  display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+  font-size: 0.8rem; color: var(--text-muted);
+  opacity:0; animation: fadeUp 0.8s 0.8s forwards;
+}
+.hero-meta span { display:flex; align-items:center; gap:0.4rem; }
+.hero-meta .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
+/* === PAGE SECTIONS === */
+.page-section {
+  max-width: 1100px; margin: 0 auto;
+  padding: 5rem 2rem;
+}
+.section-header {
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-number {
+  font-family: var(--font-mono); font-size: 0.7rem;
+  color: var(--accent); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.section-header h2 {
+  font-family: var(--font-display); font-size: clamp(1.8rem,3.5vw,2.6rem);
+  font-weight: 900; line-height: 1.2; margin-bottom: 0.75rem;
+}
+.section-header p {
+  color: var(--text-muted); font-size: 1.05rem; max-width: 700px;
+}
+
+/* === CONTENT CARDS === */
+.content-grid {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+.content-grid.two-col { grid-template-columns: 1fr 1fr; }
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 30px rgba(201,168,76,0.06);
+}
+.card h3 {
+  font-family: var(--font-display); font-size: 1.25rem;
+  font-weight: 700; margin-bottom: 1rem; color: var(--accent);
+}
+.card h4 {
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--text); margin: 1.2rem 0 0.5rem;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.card p, .card li {
+  color: var(--text-muted); font-size: 0.95rem; line-height: 1.75;
+}
+.card ul { padding-left: 1.2rem; }
+.card li { margin-bottom: 0.4rem; }
+
+/* === STEP CARDS === */
+.step-flow { display:flex; flex-direction:column; gap:1.5rem; }
+.step-card {
+  display: grid; grid-template-columns: 60px 1fr;
+  gap: 1.5rem; align-items: start;
+}
+.step-num {
+  width: 52px; height: 52px;
+  background: var(--accent-dim); border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 1.1rem;
+  font-weight: 700; color: var(--accent);
+}
+.step-body h3 {
+  font-family: var(--font-display); font-size: 1.15rem;
+  font-weight: 700; color: var(--text); margin-bottom: 0.4rem;
+}
+.step-body p { color: var(--text-muted); font-size: 0.93rem; }
+
+/* === IMAGE PLACEHOLDERS === */
+.img-placeholder {
+  background: var(--bg-card-alt);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 2.5rem 1.5rem;
+  text-align: center; margin: 1.2rem 0;
+}
+.img-placeholder .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.img-placeholder .label {
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--accent); text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 0.3rem;
+}
+.img-placeholder .caption {
+  font-size: 0.78rem; color: var(--text-muted); font-style: italic;
+}
+
+/* === TIMELINE === */
+.timeline { position:relative; padding-left:2.5rem; }
+.timeline::before {
+  content:''; position:absolute; left:8px; top:0; bottom:0;
+  width:2px; background: linear-gradient(to bottom, var(--accent), var(--red));
+}
+.timeline-item { position:relative; margin-bottom:2rem; }
+.timeline-item::before {
+  content:''; position:absolute; left:-2.5rem; top:6px;
+  width:12px; height:12px; border-radius:50%;
+  background: var(--accent); border: 3px solid var(--bg);
+}
+.timeline-item.red::before { background: var(--red); }
+.timeline-date {
+  font-family: var(--font-mono); font-size: 0.72rem;
+  color: var(--accent); letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 0.2rem;
+}
+.timeline-item h4 {
+  font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem;
+}
+.timeline-item p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* === STAT BOXES === */
+.stat-row { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem; margin:1.5rem 0; }
+.stat-box {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.2rem; text-align:center;
+}
+.stat-box .num {
+  font-family: var(--font-display); font-size: 1.8rem;
+  font-weight: 900; color: var(--accent);
+}
+.stat-box .desc {
+  font-size: 0.78rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem;
+}
+
+/* === QUOTE === */
+.quote-block {
+  border-left: 3px solid var(--accent);
+  padding: 1.5rem 2rem;
+  background: var(--accent-dim);
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+}
+.quote-block p {
+  font-family: var(--font-display); font-style: italic;
+  font-size: 1.1rem; color: var(--text); line-height: 1.6;
+}
+.quote-block cite {
+  display: block; margin-top: 0.7rem;
+  font-family: var(--font-body); font-style: normal;
+  font-size: 0.82rem; color: var(--text-muted);
+}
+
+/* === IMPACT GRID === */
+.impact-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem; }
+.impact-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.8rem;
+}
+.impact-card .tag {
+  font-family: var(--font-mono); font-size: 0.68rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+.impact-card .tag.victim { color: var(--red); }
+.impact-card .tag.justice { color: var(--blue); }
+.impact-card .tag.legacy { color: var(--accent); }
+.impact-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.impact-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+/* === WORKS CITED === */
+.cite-list { counter-reset: cite; }
+.cite-item {
+  display: grid; grid-template-columns: 2.5rem 1fr;
+  gap: 0.5rem; margin-bottom: 1rem;
+  padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.cite-item::before {
+  counter-increment: cite;
+  content: counter(cite) ".";
+  font-family: var(--font-mono); font-size: 0.8rem;
+  color: var(--accent); padding-top: 2px;
+}
+.cite-item p { font-size: 0.88rem; color: var(--text-muted); word-break: break-word; }
+.cite-item .cite-type {
+  display: inline-block;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 2px 6px; border-radius: 3px;
+  margin-left: 0.5rem;
+}
+.cite-type.gov { background: var(--blue-dim); color: var(--blue); }
+.cite-type.news { background: var(--accent-dim); color: var(--accent); }
+.cite-type.academic { background: var(--red-dim); color: var(--red); }
+
+/* === FOOTER === */
+footer {
+  text-align:center; padding:3rem 2rem;
+  border-top:1px solid var(--border);
+  color: var(--text-muted); font-size:0.8rem;
+}
+footer a { color: var(--accent); text-decoration:none; }
+
+/* === DIVIDER === */
+.page-divider {
+  height: 1px; max-width: 1100px; margin: 0 auto;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  nav ul { display:none; }
+  nav ul.open {
+    display:flex; flex-direction:column;
+    position:absolute; top:60px; left:0; right:0;
+    background: rgba(12,15,20,0.97);
+    padding: 1rem; border-bottom: 1px solid var(--border);
+  }
+  .hamburger { display:flex; }
+  .content-grid.two-col { grid-template-columns: 1fr; }
+  .step-card { grid-template-columns: 48px 1fr; gap:1rem; }
+  .hero h1 { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">FORENSIC BIO<span> / Gabby Petito Case</span></div>
+    <div class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#page1">The Technology</a></li>
+      <li><a href="#page2">Investigation</a></li>
+      <li><a href="#page3">Case Study</a></li>
+      <li><a href="#page4">Works Cited</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-label">Option B &mdash; Forensic Biotechnology</div>
+    <h1>DNA Evidence &amp; Digital Forensics in the Gabby Petito Missing Person Case</h1>
+    <p>An in-depth look at how forensic biotechnology &mdash; from DNA profiling to digital data analysis &mdash; was used to investigate one of America's most high-profile missing person cases.</p>
+    <div class="hero-meta">
+      <span><span class="dot"></span> Brennan Sauer</span>
+      <span><span class="dot"></span> Biology &mdash; Genetics &amp; Forensics</span>
+      <span><span class="dot"></span> 2026</span>
+    </div>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 1: TECHNOLOGY -->
+<section class="page-section" id="page1">
+  <div class="section-header">
+    <div class="section-number">Page 01</div>
+    <h2>What Is the Technology &amp; How Does It Work?</h2>
+    <p>Understanding the forensic science tools used to analyze biological evidence in missing person and homicide investigations.</p>
+  </div>
+
+  <div class="content-grid two-col">
+    <div class="card">
+      <h3>DNA Profiling &amp; Identification</h3>
+      <p>DNA profiling (also called DNA fingerprinting or DNA typing) is a forensic technique that analyzes specific regions of an individual's DNA to create a unique genetic profile. In the Petito case, investigators used DNA profiling to identify remains and connect biological evidence to individuals involved. The technology relies on the fact that every person (except identical twins) has a unique DNA sequence, making it one of the most powerful tools in forensic science.</p>
+      <h4>Types of Biological Material Used</h4>
+      <ul>
+        <li><strong>Touch DNA</strong> &mdash; Skin cells transferred by contact (e.g., fingerprint impressions on the neck during strangulation)</li>
+        <li><strong>Blood &amp; saliva</strong> &mdash; Collected from the crime scene or personal items</li>
+        <li><strong>Hair</strong> &mdash; Can provide either nuclear or mitochondrial DNA depending on whether the root is attached</li>
+        <li><strong>Personal items</strong> &mdash; Toothbrushes, razors, pillowcases used to build a known DNA reference profile</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Nuclear DNA vs. Mitochondrial DNA</h3>
+      <p><strong>Nuclear DNA (nDNA)</strong> is found in the nucleus of every cell. It is inherited from both parents and is unique to each individual. Nuclear DNA is preferred for forensic identification because it provides a highly specific profile using Short Tandem Repeats (STRs) &mdash; repeating sequences at specific locations on chromosomes. As of 2017, the FBI's national system requires testing of 20 STR markers for a valid profile.</p>
+      <p style="margin-top:1rem;"><strong>Mitochondrial DNA (mtDNA)</strong> is found in the mitochondria outside the nucleus. It is inherited only from the mother and is shared among maternal relatives. mtDNA is used when nuclear DNA is degraded or unavailable, such as in old bones, hair shafts without roots, or remains exposed to the elements for extended periods. In the Petito case, the extended exposure of remains to the Wyoming wilderness made mtDNA analysis a potential backup option.</p>
+      <div class="img-placeholder">
+        <div class="icon">&#x1F9EC;</div>
+        <div class="label">Diagram: Nuclear vs. Mitochondrial DNA</div>
+        <div class="caption">Source: National Human Genome Research Institute (genome.gov)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <h3>STRs, SNPs &amp; Genetic Markers</h3>
+    <div class="content-grid two-col" style="margin-top:1rem;">
+      <div>
+        <h4>Short Tandem Repeats (STRs)</h4>
+        <p>STRs are short sequences of DNA (typically 2&ndash;6 base pairs) that repeat in a row at specific locations on chromosomes. The number of repeats varies between individuals, making STRs the standard tool for forensic DNA profiling. The FBI's Combined DNA Index System (CODIS) uses a core set of 20 STR loci to compare DNA profiles across its national database. STR analysis was key in this case for building reference profiles from personal items found in the Laundrie family home and the couple's van.</p>
+      </div>
+      <div>
+        <h4>Single Nucleotide Polymorphisms (SNPs)</h4>
+        <p>SNPs are variations at a single position in the DNA sequence. While less commonly used for standard identification than STRs, SNPs can help with predicting physical traits (DNA phenotyping), determining ancestry, and analyzing highly degraded DNA samples. In modern forensic cases, SNP analysis is becoming increasingly important for generating investigative leads when traditional STR analysis is not possible.</p>
+      </div>
+    </div>
+    <div class="img-placeholder">
+      <div class="icon">&#x1F4CA;</div>
+      <div class="label">Diagram: STR Repeat Sequences Compared Between Individuals</div>
+      <div class="caption">Source: Forensic Science Simplified (forensicsciencesimplified.org)</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem;">
+    <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:1.5rem;">The Forensic DNA Process: Step by Step</h3>
+    <div class="step-flow">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Collection</h3>
+          <p>Evidence is collected at the crime scene by trained forensic technicians wearing gloves, masks, and protective equipment to prevent contamination. Biological samples (blood, saliva, skin cells, hair) are collected using sterile swabs, tweezers, or cutting tools and placed in sealed, labeled evidence bags. In the Petito case, the FBI collected DNA specimens from the area around Gabby's neck where strangulation occurred, as well as from the couple's van and Brian Laundrie's home. Each piece of evidence is documented with photographs and a chain-of-custody form.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Extraction</h3>
+          <p>In the laboratory, DNA is chemically separated from the cells in the collected biological material. Technicians use detergents and enzymes to break open cells and release the DNA, then purify it to remove proteins and other contaminants. The result is a clean DNA sample ready for amplification. For degraded samples (like those exposed to weather for weeks), extraction must be done carefully to recover as much usable DNA as possible.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Amplification (PCR)</h3>
+          <p>Polymerase Chain Reaction (PCR) is used to make millions of copies of the specific DNA regions being analyzed. PCR works like a molecular copy machine: the DNA is heated to separate its two strands, short DNA primers attach to the target regions, and an enzyme called DNA polymerase builds new copies of those regions. This cycle repeats 25&ndash;35 times, doubling the DNA each time. PCR allows forensic scientists to analyze even tiny or partially degraded samples, which was critical given that Petito's remains had been in the wilderness for three to four weeks.</p>
+          <div class="img-placeholder">
+            <div class="icon">&#x1F52C;</div>
+            <div class="label">Diagram: PCR Amplification Cycle</div>
+            <div class="caption">Source: National Human Genome Research Institute (genome.gov)</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Analysis</h3>
+          <p>The amplified DNA is analyzed using capillary electrophoresis (CE), which separates DNA fragments by size. The fragments pass through a thin glass tube filled with a gel-like polymer, and a laser detects fluorescent tags attached during PCR. The result is an electropherogram &mdash; a graph showing peaks at each STR location that represent the number of repeats. This creates a unique DNA profile that can be compared to known profiles. In addition to DNA, the Petito autopsy team also used forensic entomology (insect analysis) and forensic anthropology to analyze the remains.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">05</div>
+        <div class="step-body">
+          <h3>Comparison &amp; Database Search</h3>
+          <p>The resulting DNA profile is compared against known samples or entered into CODIS (Combined DNA Index System), the FBI's national DNA database. CODIS contains profiles from convicted offenders, unsolved crime scene evidence, missing persons, and biological relatives of missing persons. A match occurs when the STR profile from the evidence matches a profile in the database at all tested loci. In this case, the FBI collected reference DNA from Brian Laundrie's personal items (toothbrush, etc.) to create a known profile for comparison against evidence found on Gabby's remains. Laundrie's skeletal remains were later identified using forensic dentistry rather than DNA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:2rem;">
+    <h3>Key Tools, Instruments &amp; Software</h3>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="num" style="font-size:1.2rem;">PCR</div>
+        <div class="desc">Thermal Cycler Machine</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" style="font-size:1.2rem;">CE</div>
+        <div class="desc">Capillary Electrophoresis</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" style="font-size:1.2rem;">CODIS</div>
+        <div class="desc">FBI DNA Database</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" style="font-size:1.2rem;">GeneMapper</div>
+        <div class="desc">DNA Analysis Software</div>
+      </div>
+    </div>
+    <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.5rem;">Other tools used in this case included forensic entomology kits (for insect analysis to determine time of death), a digital forensics hard drive extraction setup, and standard autopsy and pathology equipment.</p>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 2: INVESTIGATION -->
+<section class="page-section" id="page2">
+  <div class="section-header">
+    <div class="section-number">Page 02</div>
+    <h2>How Is This Technology Used in Investigations?</h2>
+    <p>The real-world application of DNA profiling and digital forensics in missing person and homicide cases.</p>
+  </div>
+
+  <div class="content-grid two-col">
+    <div class="card">
+      <h3>Purpose &amp; Outcomes</h3>
+      <p>Forensic DNA technology serves several critical purposes in criminal investigations:</p>
+      <ul>
+        <li><strong>Identifying victims</strong> &mdash; Confirming the identity of human remains, especially when visual identification is not possible due to decomposition</li>
+        <li><strong>Identifying suspects</strong> &mdash; Linking a specific individual to a crime scene through biological evidence left behind</li>
+        <li><strong>Exonerating the innocent</strong> &mdash; Excluding individuals whose DNA does not match evidence from the scene</li>
+        <li><strong>Establishing timelines</strong> &mdash; Combined with entomology and anthropology, DNA evidence helps reconstruct when and how events occurred</li>
+        <li><strong>Supporting digital evidence</strong> &mdash; DNA findings can corroborate or contradict information found through digital forensics (phone records, text messages, GPS data)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Accuracy &amp; Reliability</h3>
+      <p>DNA profiling using STR analysis is considered one of the most reliable forensic tools available. When a full profile is obtained, the probability of two unrelated individuals having the same STR profile is approximately <strong>1 in several billion</strong> or more, depending on the number of loci tested.</p>
+      <h4>Factors That Can Compromise Results</h4>
+      <ul>
+        <li><strong>Sample degradation</strong> &mdash; Heat, moisture, UV light, bacteria, and time can break down DNA. Petito's remains were exposed to the Wyoming wilderness for 3&ndash;4 weeks.</li>
+        <li><strong>Contamination</strong> &mdash; Improper collection, transport, or lab handling can introduce foreign DNA</li>
+        <li><strong>Small sample size</strong> &mdash; Touch DNA from skin cells may yield only a partial profile</li>
+        <li><strong>Mixed profiles</strong> &mdash; In intimate partner cases, the suspect's DNA is already expected to be present on the victim, making it harder to distinguish meaningful evidence from background contact</li>
+        <li><strong>Human error</strong> &mdash; Mislabeling samples, misinterpreting electropherograms, or chain-of-custody breaks</li>
+      </ul>
+      <div class="img-placeholder">
+        <div class="icon">&#x1F4CA;</div>
+        <div class="label">Diagram: STR Electropherogram Example</div>
+        <div class="caption">Source: Forensic Science Simplified (forensicsciencesimplified.org)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <h3>CODIS &amp; Forensic Databases</h3>
+    <p>The <strong>Combined DNA Index System (CODIS)</strong> is the FBI's software platform and national DNA database, operational since 1998. It connects federal, state, and local forensic laboratories and allows them to compare DNA profiles electronically. CODIS contains several indexes:</p>
+    <ul>
+      <li><strong>Convicted Offender Index</strong> &mdash; DNA profiles from individuals convicted of qualifying crimes</li>
+      <li><strong>Forensic Index</strong> &mdash; Profiles developed from crime scene evidence</li>
+      <li><strong>Missing Persons Index</strong> &mdash; Reference profiles from known missing individuals</li>
+      <li><strong>Relatives of Missing Persons Index</strong> &mdash; Profiles from family members to help identify remains through kinship analysis</li>
+      <li><strong>Unidentified Human Remains Index</strong> &mdash; Profiles from unidentified bodies</li>
+    </ul>
+    <p style="margin-top:1rem;">As of 2017, the National DNA Index System (NDIS) requires that DNA profiles contain at least 20 autosomal STR markers for upload. Access to CODIS is restricted to accredited forensic laboratories, and results are used as investigative leads &mdash; a CODIS hit still requires additional evidence and investigation before it can be used in court.</p>
+    <div class="img-placeholder">
+      <div class="icon">&#x1F5C4;</div>
+      <div class="label">Diagram: How CODIS Database Matching Works</div>
+      <div class="caption">Source: FBI.gov / FBI Laboratory</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <h3>Chain of Custody</h3>
+    <p>Chain of custody is the documented trail of every person who handles a piece of evidence, from collection to courtroom presentation. It ensures that evidence has not been tampered with, contaminated, or altered. Each transfer of evidence must be logged with the date, time, person, and reason for transfer. In the Petito case, maintaining chain of custody was critical because evidence was collected across multiple states (Wyoming, Florida) by different agencies (FBI, local police, coroner's office), and multiple types of evidence were involved (biological, digital, personal property).</p>
+    <h4>Steps in the Chain of Custody</h4>
+    <ul>
+      <li><strong>1. Discovery &amp; documentation</strong> &mdash; Evidence is found and photographed in place</li>
+      <li><strong>2. Collection &amp; packaging</strong> &mdash; Evidence is collected with sterile tools and sealed in tamper-evident containers</li>
+      <li><strong>3. Transport</strong> &mdash; Evidence is transported to the laboratory under controlled conditions</li>
+      <li><strong>4. Laboratory analysis</strong> &mdash; Technicians log every time the evidence is accessed</li>
+      <li><strong>5. Storage</strong> &mdash; Evidence is stored in a secure, climate-controlled facility</li>
+      <li><strong>6. Court presentation</strong> &mdash; Documentation is provided to prove the evidence is authentic and unaltered</li>
+    </ul>
+  </div>
+
+  <div class="content-grid two-col" style="margin-top:1.5rem;">
+    <div class="card">
+      <h3>Digital Forensics as a Companion Tool</h3>
+      <p>In modern investigations, DNA evidence does not work alone. Digital forensics played a major role in the Petito case. Investigators analyzed phone records, text messages, GPS data, social media activity, dashcam footage, and a hard drive found in the couple's van. Cell phone location data and text message timing helped establish a timeline of events. After Gabby's death, Laundrie sent text messages from her phone to make it appear she was still alive &mdash; a deception that investigators identified through digital analysis.</p>
+      <div class="img-placeholder">
+        <div class="icon">&#x1F4F1;</div>
+        <div class="label">Diagram: Digital Evidence Analysis Workflow</div>
+        <div class="caption">Source: FBI Laboratory / Digital Forensics Division</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Time Frame: Collection to Results</h3>
+      <p>The time from evidence collection to a final DNA result can vary significantly depending on the case:</p>
+      <ul>
+        <li><strong>Standard cases</strong> &mdash; 2&ndash;6 weeks for full STR profiling</li>
+        <li><strong>Degraded samples</strong> &mdash; Additional time for mtDNA analysis or multiple extraction attempts</li>
+        <li><strong>Rush/priority cases</strong> &mdash; FBI can expedite results in high-profile cases</li>
+        <li><strong>Autopsy timeline</strong> &mdash; The Teton County Coroner stated the autopsy process typically takes 2&ndash;3 weeks</li>
+      </ul>
+      <p style="margin-top:0.5rem;">In the Petito case, the initial autopsy determination of homicide by manual strangulation was announced on September 21, 2021, just two days after discovery. The full forensic analysis took several additional weeks.</p>
+    </div>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 3: CASE STUDY -->
+<section class="page-section" id="page3">
+  <div class="section-header">
+    <div class="section-number">Page 03</div>
+    <h2>The Gabby Petito Case: Technology in Action</h2>
+    <p>A detailed analysis of how forensic biotechnology was applied to one of the most closely followed missing person investigations in recent American history.</p>
+  </div>
+
+  <div class="card">
+    <h3>Case Overview</h3>
+    <p>Gabrielle "Gabby" Petito was a 22-year-old travel blogger and influencer from Blue Point, Long Island, New York. In July 2021, she and her fiance Brian Laundrie (age 23) set out on a cross-country road trip in Gabby's white 2012 Ford Transit van, visiting national parks and documenting their journey on social media and YouTube. On September 1, 2021, Laundrie returned alone to the couple's shared home in North Port, Florida, driving Gabby's van. He refused to speak to Gabby's family or law enforcement. On September 11, Gabby's parents reported her missing. On September 19, her remains were discovered by FBI agents in a remote area near the Spread Creek Dispersed Camping Area in Bridger-Teton National Forest, Wyoming. The Teton County Coroner, Dr. Brent Blue, ruled her death a homicide caused by manual strangulation, estimating she died sometime in late August 2021.</p>
+    <div class="img-placeholder">
+      <div class="icon">&#x1F5FA;</div>
+      <div class="label">Map: Cross-country trip route &mdash; FL to WY</div>
+      <div class="caption">The couple traveled through Colorado, Utah, and Wyoming between July and August 2021. Source: FBI / CNN</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem;">
+    <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:1.5rem;">Case Timeline</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">July 2, 2021</div>
+        <h4>Road Trip Begins</h4>
+        <p>Gabby and Brian leave Florida for their cross-country van trip, heading to national parks in the western United States.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">August 12, 2021</div>
+        <h4>Moab Police Stop</h4>
+        <p>A 911 caller reports a domestic dispute. Moab, Utah police pull over the van and separate the couple for the night but classify the incident as a "mental health crisis" rather than domestic violence. No arrests are made.</p>
+      </div>
+      <div class="timeline-item red">
+        <div class="timeline-date">Late August 2021</div>
+        <h4>Gabby's Death</h4>
+        <p>Gabby is killed by manual strangulation near the Spread Creek camping area in Grand Teton National Park, Wyoming. The coroner estimated her body was in the wilderness for 3&ndash;4 weeks before discovery.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 30 &ndash; Sept 1</div>
+        <h4>Debit Card Fraud</h4>
+        <p>Laundrie uses Gabby's debit card to withdraw over $1,000 during his drive from Wyoming back to Florida. He also sends text messages from her phone to create the illusion she is still alive.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">September 1, 2021</div>
+        <h4>Laundrie Returns Alone</h4>
+        <p>Brian arrives at his parents' home in North Port, FL, driving Gabby's van. He does not contact her family.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">September 11, 2021</div>
+        <h4>Gabby Reported Missing</h4>
+        <p>Gabby's parents file a missing person report. The FBI opens its investigation the next day.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">September 15&ndash;17</div>
+        <h4>Laundrie Named Person of Interest; Disappears</h4>
+        <p>The FBI names Laundrie a person of interest. His parents report they last saw him September 13. FBI searches the Laundrie home and collects DNA reference material.</p>
+      </div>
+      <div class="timeline-item red">
+        <div class="timeline-date">September 19, 2021</div>
+        <h4>Gabby's Remains Found</h4>
+        <p>FBI agents discover human remains matching Gabby's description in Bridger-Teton National Forest. The Teton County Coroner confirms her identity and rules the death a homicide.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">September 22, 2021</div>
+        <h4>Federal Arrest Warrant Issued</h4>
+        <p>A federal grand jury indicts Laundrie for unauthorized use of Gabby's debit card. A massive search for him continues in Florida's Carlton Reserve.</p>
+      </div>
+      <div class="timeline-item red">
+        <div class="timeline-date">October 20, 2021</div>
+        <h4>Laundrie's Remains Found</h4>
+        <p>Skeletal remains, a backpack, notebook, and revolver are found in Myakkahatchee Creek Environmental Park after floodwaters recede. Remains are identified as Laundrie through forensic dentistry. The medical examiner rules his death a suicide by self-inflicted gunshot.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">January 21, 2022</div>
+        <h4>FBI Closes Investigation</h4>
+        <p>The FBI announces that Laundrie's notebook contained a written confession claiming responsibility for Gabby's death. No other individuals were identified as directly involved.</p>
+      </div>
+    </div>
+    <div class="img-placeholder" style="margin-top:1.5rem;">
+      <div class="icon">&#x1F4C5;</div>
+      <div class="label">Timeline Graphic: Key Dates in the Petito Investigation</div>
+      <div class="caption">Source: Compiled from FBI.gov and CNN reporting</div>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;">
+    <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:1.5rem;">Forensic Evidence: What Was Collected &amp; Analyzed</h3>
+    <div class="content-grid two-col">
+      <div class="card">
+        <h3>Biological Evidence</h3>
+        <ul>
+          <li>DNA specimens collected from Gabby's remains, specifically around the neck area where strangulation occurred &mdash; touch DNA (skin cells from the killer's hands) was a key target</li>
+          <li>Reference DNA collected from Brian Laundrie's personal items at the family home (toothbrush, hairbrush, pillowcase, razor)</li>
+          <li>Biological trace evidence from the couple's Ford Transit van, which had been searched by the FBI</li>
+          <li>Forensic entomology specimens &mdash; insect life stages found on the remains helped determine time of death</li>
+          <li>Forensic anthropology analysis of skeletal condition to assess the postmortem interval</li>
+        </ul>
+        <div class="img-placeholder">
+          <div class="icon">&#x1F50D;</div>
+          <div class="label">Image: FBI Evidence Collection Process</div>
+          <div class="caption">Source: FBI.gov / Associated Press</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Digital &amp; Physical Evidence</h3>
+        <ul>
+          <li>Hard drive recovered from the couple's van, believed to contain digital evidence related to the case</li>
+          <li>Cell phone records and text messages &mdash; investigators identified texts sent from Gabby's phone after her death, indicating Laundrie was trying to create the impression she was still alive</li>
+          <li>Social media posts and GPS data used to trace the couple's movements and establish a timeline</li>
+          <li>Moab Police body camera footage from the August 12 domestic dispute stop</li>
+          <li>Brian Laundrie's notebook, recovered near his remains, which forensic document examiners had to carefully process because pages were stuck together from water damage. The notebook contained his written confession.</li>
+          <li>Gabby's Ford Mustang (Laundrie's vehicle), towed from the family home for forensic processing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <h3>Laboratory Methods &amp; Results</h3>
+    <p>The FBI Laboratory processed evidence using multiple forensic methodologies:</p>
+    <ul>
+      <li><strong>DNA Profiling (STR Analysis)</strong> &mdash; Reference profiles were generated from Laundrie's personal items and compared to biological evidence from the crime scene and van. Because the couple had been living together in a small van, Laundrie's DNA was expected to be present on Gabby. The critical evidence was DNA collected from the specific area of strangulation on her neck.</li>
+      <li><strong>Forensic Dentistry</strong> &mdash; When Laundrie's skeletal remains were found in October, traditional DNA identification was difficult due to decomposition and water exposure. Dental records were used to positively identify his remains.</li>
+      <li><strong>Forensic Entomology</strong> &mdash; Scientists analyzed insect colonization patterns on Gabby's remains to narrow down the time of death. Different insect species colonize remains in predictable waves, and their life stages can indicate how long the body had been present.</li>
+      <li><strong>Forensic Document Examination</strong> &mdash; Laundrie's water-damaged notebook was carefully separated page by page, and the handwriting and content were recovered despite environmental damage.</li>
+      <li><strong>Digital Forensics</strong> &mdash; Phone records, text messages, debit card transaction data, and GPS logs were analyzed to reconstruct the timeline from late August through September.</li>
+    </ul>
+    <p style="margin-top:1rem;"><strong>Final Outcome:</strong> The FBI concluded its investigation on January 21, 2022, confirming that Brian Laundrie was solely responsible for Gabby Petito's death based on his written confession, the forensic evidence, and digital records. Laundrie was never formally charged with murder because he died before charges could be filed. The family later settled a wrongful death lawsuit against his estate for $3 million.</p>
+  </div>
+
+  <div style="margin-top:2.5rem;">
+    <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:1.5rem;">Human Impact</h3>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="tag victim">Victim &amp; Family</div>
+        <h4>The Petito Family</h4>
+        <p>Gabby's murder devastated her family. Her parents &mdash; Joseph Petito, Nichole Schmidt, Tara Petito (stepmother), and Jim Schmidt (stepfather) &mdash; channeled their grief into action, founding the Gabby Petito Foundation in fall 2021 to support domestic violence awareness, prevention, and missing persons advocacy. The foundation has donated $100,000 to the National Domestic Violence Hotline and partners with organizations nationwide. The family also filed a $50 million lawsuit against the Moab Police Department for failing to properly respond to the August 12 domestic dispute. Gabby's grandmother, Mary Wickman, has become a public advocate speaking at events around the country.</p>
+      </div>
+      <div class="impact-card">
+        <div class="tag justice">Justice System</div>
+        <h4>Law Enforcement &amp; Policy</h4>
+        <p>The case exposed failures in how the Moab police handled the August 12 domestic dispute call. Officers classified the incident as a "mental health crisis" rather than domestic violence, which would have required a mandatory arrest under Utah law. The Moab Police Department launched an internal investigation, and its chief of police took a leave of absence. The case prompted national conversations about how law enforcement identifies and responds to domestic violence situations, and about the importance of the Lethality Assessment Protocol.</p>
+      </div>
+      <div class="impact-card">
+        <div class="tag legacy">Legacy &amp; Awareness</div>
+        <h4>Broader Impact on Society</h4>
+        <p>The case received unprecedented media coverage and also raised questions about the disproportionate media attention given to cases involving young, white women compared to missing persons from marginalized communities. Joseph Petito acknowledged this disparity and has used his platform to advocate for attention to all missing persons cases, including through the TV series "Faces of the Missing." The case is now used as a teaching example in domestic violence prevention education programs across the country.</p>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top:1.5rem;">
+      <p>"No family should feel the pain that we've felt every day since we lost Gabby. Survivors who are able to reach out should connect with an advocate quickly."</p>
+      <cite>&mdash; Nichole Schmidt, Gabby Petito's mother and Co-Founder of the Gabby Petito Foundation (TheHotline.org, 2023)</cite>
+    </div>
+
+    <div class="img-placeholder" style="margin-top:1.5rem;">
+      <div class="icon">&#x1F56F;</div>
+      <div class="label">Image: Gabby Petito Foundation Awareness Event</div>
+      <div class="caption">Source: Gabby Petito Foundation (gabbypetitofoundation.org)</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:2rem;">
+    <h3>Ethical Controversies &amp; Legal Challenges</h3>
+    <ul>
+      <li><strong>Moab Police Response</strong> &mdash; The Petito family's lawsuit alleged that an officer was aware Laundrie was a threat but ignored the law. A judge dismissed the suit in November 2024 under Utah's sovereign immunity law but acknowledged the officers' conduct may have contributed to Gabby's death. The family appealed to the Utah Supreme Court.</li>
+      <li><strong>Media Coverage Disparity</strong> &mdash; The intense coverage was contrasted with the approximately 710 Indigenous people reported missing in the same Wyoming area between 2011 and 2020, highlighting systemic inequities in how missing persons cases are treated.</li>
+      <li><strong>Laundrie Family Cooperation</strong> &mdash; Brian Laundrie's parents were criticized for their silence and refusal to cooperate with Gabby's family and investigators. The Petito family's civil lawsuit alleged that Brian told his parents he killed Gabby on August 28 and that they helped him plan to flee.</li>
+      <li><strong>Intimate Partner Evidence Challenges</strong> &mdash; The case highlighted the forensic difficulty of using DNA evidence in intimate partner homicides, where the suspect's DNA is naturally present on the victim, requiring investigators to focus on location-specific evidence (DNA under fingernail impressions on the neck).</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <h3>Changes to Laws, Policies &amp; Practices</h3>
+    <p>The Gabby Petito case led to renewed national attention on several policy areas:</p>
+    <ul>
+      <li>Increased scrutiny of how police departments handle domestic violence calls, particularly the distinction between "mental health crises" and domestic violence &mdash; which determines whether an arrest is mandatory</li>
+      <li>Advocacy for improved training of law enforcement in recognizing signs of intimate partner violence and conducting proper Lethality Assessment Protocols</li>
+      <li>Greater public awareness of the National Domestic Violence Hotline (1-800-799-7233) and available resources for survivors</li>
+      <li>Conversations about equitable media coverage and investigative resources for missing persons from all backgrounds, particularly Indigenous communities</li>
+      <li>The Gabby Petito Foundation has become a leading organization in funding domestic violence prevention education in schools and supporting missing persons search organizations across the country</li>
+    </ul>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 4: WORKS CITED -->
+<section class="page-section" id="page4">
+  <div class="section-header">
+    <div class="section-number">Page 04</div>
+    <h2>Works Cited</h2>
+    <p>All sources formatted in APA style. Includes government, law enforcement, academic, and major news organization sources.</p>
+  </div>
+
+  <div class="cite-list">
+    <div class="cite-item">
+      <p>Federal Bureau of Investigation, Denver Division. (2022, January 21). <em>FBI Denver provides final investigative update on Gabrielle Petito case</em> [Press release]. FBI.gov. https://www.fbi.gov/contact-us/field-offices/denver/news/press-releases/fbi-denver-provides-final-investigative-update-on-gabrielle-petito-case <span class="cite-type gov">Government</span></p>
+    </div>
+    <div class="cite-item">
+      <p>Federal Bureau of Investigation, Laboratory Division. (n.d.). <em>DNA casework</em>. FBI.gov. Retrieved May 2026, from https://le.fbi.gov/science-and-lab/biometrics-and-fingerprints/dna-casework <span class="cite-type gov">Government</span></p>
+    </div>
+    <div class="cite-item">
+      <p>Forensic Science Simplified. (n.d.). <em>DNA evidence: How it's done</em>. ForensicScienceSimplified.org. Retrieved May 2026, from https://www.forensicsciencesimplified.org/dna/how.html <span class="cite-type academic">Academic</span></p>
+    </div>
+    <div class="cite-item">
+      <p>Levenson, E., &amp; Vera, A. (2022, January 21). A timeline of 22-year-old Gabby Petito's case. <em>CNN</em>. https://www.cnn.com/2021/09/16/us/gabby-petito-timeline-missing-case <span class="cite-type news">Major News</span></p>
+    </div>
+    <div class="cite-item">
+      <p>National Domestic Violence Hotline. (2023, January 31). Gabby Petito Foundation partners with the National Domestic Violence Hotline to reach more survivors. <em>TheHotline.org</em>. https://www.thehotline.org/news/gabby-petito-foundation-partners-with-the-national-domestic-violence-hotline-to-reach-more-survivors/ <span class="cite-type gov">Nonprofit Org</span></p>
+    </div>
+    <div class="cite-item">
+      <p>Siemaszko, C. (2021, October 16). What the Gabby Petito autopsy results really mean. <em>NBC New York</em>. https://www.nbcnewyork.com/news/local/what-you-might-have-missed-in-the-gabby-petito-autopsy-results/3325979/ <span class="cite-type news">Major News</span></p>
+    </div>
+    <div class="cite-item">
+      <p>Van Oorschot, R. A. H., Ballantyne, K. N., &amp; Mitchell, R. J. (2010). Forensic trace DNA: A review. <em>Investigative Genetics</em>, 1(1), 14. https://doi.org/10.1186/2041-2223-1-14 <span class="cite-type academic">Peer-Reviewed</span></p>
+    </div>
+    <div class="cite-item">
+      <p>WFLA News Channel 8. (2021, September 28). Tracking the DNA trail from Wyoming to North Port in the Gabby Petito homicide investigation. <em>WFLA.com</em>. https://www.wfla.com/8-on-your-side/tracking-the-dna-trail-from-wyoming-to-north-port-in-the-petito-homicide-investigation/ <span class="cite-type news">Major News</span></p>
+    </div>
+    <div class="cite-item">
+      <p>Gabby Petito Foundation. (n.d.). <em>About us</em>. GabbyPetitoFoundation.org. Retrieved May 2026, from https://gabbypetitofoundation.org/about-us <span class="cite-type gov">Nonprofit Org</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Forensic Biotechnology Website Project &mdash; <strong>Brennan Sauer</strong> &mdash; Biology, 2026</p>
+  <p style="margin-top:0.3rem;">Option B: Gabby Petito Missing Person Case | Built for Genetics &amp; Forensics Assignment</p>
+  <p style="margin-top:0.8rem; font-size:0.75rem;">If you or someone you know is experiencing domestic violence, call the <a href="https://www.thehotline.org" target="_blank">National Domestic Violence Hotline</a> at <strong>1-800-799-7233</strong> or text START to 88788.</p>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('.page-section, .hero');
+const navLinks = document.querySelectorAll('nav ul li a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    const top = s.offsetTop - 100;
+    if (window.scrollY >= top) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
